@@ -1,30 +1,15 @@
-from groq import Groq
-import base64
-import os
+from agent import Agent
 
-from dotenv import load_dotenv
 import json
 
 
-
-class GoogleLensVlmAgent:
+class GoogleLensVlmAgent(Agent):
     def __init__(self):
-        load_dotenv()
-        self.client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
-
-    @staticmethod
-    def encode_image(image_path):
-      with open(image_path, "rb") as image_file:
-        return base64.b64encode(image_file.read()).decode('utf-8')
-
-    @staticmethod
-    def read_file(file_path):
-        with open(file_path, "r") as file:
-            return file.read()
+        super().__init__()
 
 
     def ask_vlm(self, image_path):
-        base64_image = GoogleLensVlmAgent.encode_image(image_path)
+        base64_image = Agent.encode_image(image_path)
 
 
         chat_completion = self.client.chat.completions.create(
@@ -32,7 +17,7 @@ class GoogleLensVlmAgent:
                 {
                     "role": "user",
                     "content": [
-                        {"type": "text", "text": GoogleLensVlmAgent.read_file(file_path="prompt_agent/vlm_prompt.txt")},
+                        {"type": "text", "text": Agent.read_file(file_path="prompt_agent/vlm_prompt.txt")},
                         {
                             "type": "image_url",
                             "image_url": {
