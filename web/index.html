@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Retro Lens — identifiez n'importe quoi en photo</title>
+  <meta name="description" content="Prenez une photo, obtenez la bonne recherche Google.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1 class="brand"><span class="brand-dot" aria-hidden="true"></span>Retro Lens</h1>
+      <p class="tagline">Une photo, la bonne recherche Google.</p>
+    </header>
+
+    <!-- Étape 1 : choix de l'image -->
+    <section id="picker" class="card" aria-label="Choisir une image">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button"
+           aria-label="Déposer une image ici, ou appuyer pour parcourir">
+        <svg class="dz-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h1.5l1-1.5h7l1 1.5H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z"/><circle cx="12" cy="12.5" r="3.5"/></svg>
+        <p class="dz-title">Déposez une image ici</p>
+        <p class="dz-hint">ou collez-la (Ctrl/Cmd + V) · JPEG, PNG, WebP</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="btn-camera" class="btn btn-primary">Prendre une photo</button>
+        <button type="button" id="btn-browse" class="btn btn-secondary">Choisir une image</button>
+      </div>
+      <input id="input-camera" type="file" accept="image/*" capture="environment" hidden>
+      <input id="input-file" type="file" accept="image/jpeg,image/png,image/webp,image/*" hidden>
+    </section>
+
+    <!-- Étape 2 : aperçu + résultat -->
+    <section id="analysis" class="card" hidden>
+      <figure class="preview">
+        <img id="preview" alt="Image sélectionnée">
+      </figure>
+
+      <div id="status" class="status" aria-live="polite" aria-atomic="true">
+        <div id="loading" class="loading" hidden>
+          <div class="skeleton skeleton-line w60"></div>
+          <div class="skeleton skeleton-line w90"></div>
+          <div class="skeleton skeleton-line w40"></div>
+          <p class="loading-text"><span class="spinner" aria-hidden="true"></span>Analyse en cours…</p>
+        </div>
+
+        <div id="error" class="error" role="alert" hidden>
+          <p id="error-text"></p>
+          <button type="button" id="btn-retry" class="btn btn-secondary">Réessayer</button>
+        </div>
+
+        <div id="result" class="result" hidden>
+          <p class="label">Requête générée</p>
+          <div class="query-row">
+            <p id="query" class="query"></p>
+            <button type="button" id="btn-copy" class="btn btn-ghost">Copier</button>
+          </div>
+          <div class="confidence">
+            <div class="confidence-head">
+              <span class="label">Confiance</span>
+              <span id="badge" class="badge" data-level="high">0 %</span>
+            </div>
+            <div id="meter" class="meter" role="meter" aria-label="Confiance du modèle"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="meter-fill" class="meter-fill"></div>
+            </div>
+          </div>
+          <p id="empty-note" class="note" hidden>Aucun élément identifiable sur cette image. Essayez une photo plus nette.</p>
+          <a id="btn-google" class="btn btn-primary btn-block" target="_blank" rel="noopener noreferrer" href="#">Rechercher sur Google</a>
+        </div>
+      </div>
+
+      <button type="button" id="btn-new" class="btn btn-secondary btn-block">Analyser une nouvelle image</button>
+    </section>
+
+    <section id="history-section" class="history" hidden>
+      <div class="history-head">
+        <h2 class="label">Historique</h2>
+        <button type="button" id="btn-clear-history" class="btn btn-ghost btn-small">Effacer</button>
+      </div>
+      <ul id="history" class="history-list"></ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
