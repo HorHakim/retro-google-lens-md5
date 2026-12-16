@@ -1,9 +1,9 @@
 from agent import Agent
-
+from urllib.parse import quote_plus
 import json
 
 
-class GoogleLensVlmAgent(Agent):
+class GoogleLensAgent(Agent):
     def __init__(self):
         super().__init__()
 
@@ -28,18 +28,28 @@ class GoogleLensVlmAgent(Agent):
                 }
             ],
             model="qwen/qwen3.8-27b",
+            temperature=0,
             response_format={"type": "json_object"},
         )
 
         return json.loads(chat_completion.choices[0].message.content)
 
 
+    def get_google_research(self, image_path):
+        image_description = self.ask_vlm(image_path=image_path)
+
+        google_research = image_description["requete_recherche"]
+        confiance = image_description["confiance"]
+
+        url = "https://www.google.com/search?q=" + quote_plus(google_research)
+
+        return google_research, confiance,url
 
 
 if __name__ == "__main__":
-    image_path = "example.png"
+    image_path = "example_2.jpg"
 
-    google_lens_vlm_agent_object = GoogleLensVlmAgent()
-    image_description = google_lens_vlm_agent_object.ask_vlm(image_path=image_path)
+    google_lens_vlm_agent_object = GoogleLensAgent()
+    google_research, confiance, url = google_lens_vlm_agent_object.get_google_research(image_path=image_path)
 
-    print(image_description)
+    print(url)
